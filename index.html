@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galatasaray SK - Aslanın İni | Dijital Deney Merkezi</title>
+   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23050505%22/><text x=%2250%%22 y=%2256%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Impact, sans-serif%22 font-size=%2265%22 font-weight=%22bold%22 fill=%22%23eab308%22>GS</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+   
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Teko:wght@500;700&family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+        .font-teko { font-family: 'Teko', sans-serif; }
+        .font-montserrat { font-family: 'Montserrat', sans-serif; }
+
+        body {
+            background-color: #050505; 
+            color: #f3f4f6; 
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .stadium-bg {
+            background: linear-gradient(to bottom, rgba(5,5,5,0.92), rgba(15,5,5,0.96)), url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=1920&auto=format&fit=crop') no-repeat center center/cover;
+        }
+
+        .neon-glow {
+            box-shadow: 0 0 25px rgba(234, 179, 8, 0.3), inset 0 0 15px rgba(220, 20, 60, 0.2);
+        }
+
+        .card-glow:hover {
+            box-shadow: 0 0 35px rgba(234, 179, 8, 0.5);
+            border-color: rgba(234, 179, 8, 0.8);
+            transform: translateY(-5px);
+        }
+
+        .btn-aslan {
+            background: linear-gradient(135deg, #111 0%, #222 100%);
+            border: 1px solid rgba(234, 179, 8, 0.4);
+            transition: all 0.3s ease;
+        } 
+
+        .btn-aslan:hover {
+            background: linear-gradient(135deg, #b91c1c 0%, #eab308 100%); 
+            border-color: #eab308; 
+            box-shadow: 0 0 30px rgba(234, 179, 8, 0.6);     
+            transform: translateY(-2px);
+        } 
+
+        .awakened {
+            opacity: 0; 
+            transform: scale(1.1); 
+            pointer-events: none;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ca8a04; 
+            border-radius: 4px; 
+        } 
+        ::-webkit-scrollbar-thumb:hover {
+            background: #eab308;
+        }
+    </style>
+</head>
+<body class="selection:bg-yellow-500 selection:text-black">
+
+    <!-- Ses Efektleri -->
+    <audio id="stadium-sound" src="https://actions.google.com/sounds/v1/ambiences/stadium_crowd_cheering.ogg" preload="auto"></audio>
+    <audio id="click-sound" src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flick.ogg" preload="auto"></audio>
+
+    <div id="intro-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center text-center stadium-bg transition-all duration-700">
+        <div class="relative mb-8 animate-pulse">
+            <div class="relative w-44 h-56 md:w-56 md:h-72 rounded-xl neon-glow flex flex-col items-center justify-center bg-black/80 border border-yellow-500/35 backdrop-blur-md">
+                <div class="flex space-x-1 mb-3 text-yellow-400 text-lg md:text-xl tracking-widest">★★★★</div>
+                <div class="font-teko text-7xl md:text-9xl font-bold tracking-tighter bg-gradient-to-b from-yellow-400 via-yellow-500 to-red-600 bg-clip-text text-transparent">GS</div>
+                <div class="text-xs uppercase tracking-widest text-gray-400 mt-2 font-semibold">1905</div>
+            </div>
+        </div>
+        <p class="text-xs md:text-sm uppercase tracking-[0.3em] text-yellow-500/80 mb-3 font-semibold">Giriş İçin Dokun</p>
+        <button onclick="wakeUpLion()" class="btn-aslan px-10 py-4 rounded-full text-lg md:text-xl font-teko tracking-widest text-yellow-400 uppercase shadow-2xl flex items-center space-x-3 cursor-pointer">
+            <span>Aslanı Uyandır</span>
+        </button>
+    </div>
+
+    <div id="main-site" class="opacity-0 transition-opacity duration-1000 min-h-screen stadium-bg">
+
+        <header class="flex justify-between items-center px-6 md:px-16 py-5 border-b border-yellow-500/20 bg-black/70 backdrop-blur-md sticky top-0 z-40">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="playActionSound(); window.scrollTo({top: 0, behavior:'smooth'})">
+                <span class="font-teko text-3xl font-bold text-yellow-400">GS 1905</span>
+                <span class="text-[10px] bg-red-600/80 px-2 py-0.5 rounded text-white font-bold tracking-widest">ASLANIN İNİ</span>
+            </div>
+
+            <nav class="hidden lg:flex space-x-6 text-xs uppercase tracking-widest font-semibold text-gray-300">
+                <a href="#branslar" onclick="playActionSound()" class="hover:text-yellow-400 transition-colors">Branşlar</a>
+                <a href="#tarihce" onclick="playActionSound()" class="hover:text-yellow-400 transition-colors">Tarihçe</a>  
+                <a href="#tesisler" onclick="playActionSound()" class="hover:text-yellow-400 transition-colors">Tesisler</a>
+                <a href="#gsstore" onclick="playActionSound()" class="hover:text-yellow-400 transition-colors">GSStore</a>
+                <a href="#canli" onclick="playActionSound()" class="hover:text-yellow-400 transition-colors">Canlı Yayın</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <div class="hidden sm:flex items-center space-x-2 bg-yellow-500/10 border border-yellow-500/30 px-3 py-1.5 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-ping"></span>
+                    <span class="text-[11px] text-yellow-400 font-bold uppercase tracking-wider">Seviye 1 Aslan</span>
+                </div>
+                <button onclick="toggleMobileMenu()" class="lg:hidden text-yellow-400 focus:outline-none cursor-pointer">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <div id="mobile-menu" class="hidden lg:hidden bg-black/95 border-b border-yellow-500/20 px-6 py-4 space-y-3 text-sm uppercase tracking-wider font-semibold sticky top-[73px] z-30">
+            <a href="#branslar" onclick="toggleMobileMenu()" class="block text-gray-300 hover:text-yellow-400">Branşlar</a>
+            <a href="#tarihce" onclick="toggleMobileMenu()" class="block text-gray-300 hover:text-yellow-400">Tarihçe</a>
+            <a href="#tesisler" onclick="toggleMobileMenu()" class="block text-gray-300 hover:text-yellow-400">Tesisler</a>
+            <a href="#gsstore" onclick="toggleMobileMenu()" class="block text-gray-300 hover:text-yellow-400">GSStore</a>
+            <a href="#canli" onclick="toggleMobileMenu()" class="block text-gray-300 hover:text-yellow-400">Canlı Yayın</a>
+        </div>
+
+        <section class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="inline-block bg-red-600/20 border border-red-500/40 text-red-400 text-xs px-3 py-1 rounded-full mb-4 font-semibold uppercase tracking-widest">Sıradaki Dev Randevu</div>
+                <h1 class="font-teko text-6xl md:text-8xl font-bold tracking-wide uppercase leading-none mb-6">
+                    GALATASARAY <span class="text-yellow-400">vs</span> AVRUPA
+                </h1>
+                <p class="text-gray-400 mb-8 leading-relaxed text-sm md:text-base">
+                    Aslanın İni'nde tansiyon zirvede. Kulübün tüm branşlardaki nabzını tutun, efsanevi tarihimizi keşfedin ve interaktif deneyimlere katılın.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#gsstore" onclick="playActionSound()" class="border border-yellow-500/40 hover:bg-yellow-500/10 text-yellow-400 font-bold px-6 py-3 rounded-xl transition-all font-teko text-xl uppercase tracking-wider text-center">Formanı Seç</a>
+                </div>
+            </div>
+
+            <div class="bg-black/60 border border-yellow-500/30 p-8 rounded-2xl neon-glow backdrop-blur-md text-center">
+                <h3 class="font-teko text-3xl text-yellow-400 mb-6 tracking-widest uppercase">Maça Kalan Süre</h3>
+                <div class="grid grid-cols-3 gap-4 text-center">
+                    <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                        <span class="block font-teko text-5xl text-yellow-400">03</span>
+                        <span class="text-xs text-gray-400 uppercase">Gün</span>
+                    </div>
+                    <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                        <span class="block font-teko text-5xl text-yellow-400">14</span>
+                        <span class="text-xs text-gray-400 uppercase">Saat</span>
+                    </div>
+                    <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                        <span class="block font-teko text-5xl text-yellow-400">32</span>
+                        <span class="text-xs text-gray-400 uppercase">Dakika</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="branslar" class="max-w-7xl mx-auto px-6 py-20 border-t border-yellow-500/20">
+            <div class="text-center mb-12">
+                <h2 class="font-teko text-5xl md:text-6xl text-yellow-400 uppercase tracking-wider">Spor Branşları</h2>
+                <p class="text-gray-400 text-sm tracking-widest uppercase">Aslanın Mücadele Ettiği Sahalar</p>
+            </div>
+
+            <div class="flex justify-center space-x-2 md:space-x-4 mb-10">
+                <button onclick="switchBranch('futbol')" id="btn-futbol" class="branch-btn px-6 py-3 rounded-xl font-teko text-xl uppercase tracking-wider bg-yellow-500 text-black font-bold transition-all shadow-lg cursor-pointer">Futbol</button>
+                <button onclick="switchBranch('basketbol')" id="btn-basketbol" class="branch-btn px-6 py-3 rounded-xl font-teko text-xl uppercase tracking-wider bg-black/60 border border-yellow-500/30 text-gray-300 hover:text-yellow-400 transition-all cursor-pointer">Basketbol</button>
+                <button onclick="switchBranch('voleybol')" id="btn-voleybol" class="branch-btn px-6 py-3 rounded-xl font-teko text-xl uppercase tracking-wider bg-black/60 border border-yellow-500/30 text-gray-300 hover:text-yellow-400 transition-all cursor-pointer">Voleybol</button>
+            </div>
+
+            <div id="content-futbol" class="branch-content grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 1. GOLCÜ KARTI -->
+                <div class="bg-black/80 border border-yellow-500/30 rounded-2xl p-6 card-glow transition-all duration-300 relative group overflow-hidden">
+                    <div class="absolute top-4 right-4 bg-yellow-500 text-black font-teko text-xl px-2 rounded font-bold z-10">90</div>
+                    <div class="h-64 rounded-xl mb-4 overflow-hidden relative">
+                        <img src="https://up.yimg.com/ib/th?id=ONUT.i-L_3-_ZyPm8TiDeSl--8Q&pid=News&w=400&h=228&c=14&qlt=90&dpr=2&rs=1" alt="Yıldız Golcü" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    </div>
+                    <h3 class="font-teko text-3xl uppercase text-white">Yıldız Golcü - Victor Osimhen</h3>
+                    <p class="text-xs text-yellow-500 tracking-widest uppercase mb-4">Süper Lig / Avrupa</p>
+                    <div class="flex justify-between text-xs text-gray-400 border-t border-white/10 pt-4">
+                        <span>HIZ: 90</span><span>ŞİF: 86</span><span>MÜC: 84</span>
+                    </div>
+                </div>
+
+                <!-- 2. ORTA SAHA KARTI -->
+                <div class="bg-black/80 border border-yellow-500/30 rounded-2xl p-6 card-glow transition-all duration-300 relative group overflow-hidden">
+                    <div class="absolute top-4 right-4 bg-yellow-500 text-black font-teko text-xl px-2 rounded font-bold z-10">83</div>
+                    <div class="h-64 rounded-xl mb-4 overflow-hidden relative">
+                        <img src="https://iaftm.tmgrup.com.tr/3f227a/0/0/0/0/0/0?u=https://iftm.tmgrup.com.tr/album/2026/08/09/galatasarayda-gabriel-sara-gelismesi-resmi-teklif-1786224856538.jpeg&mw=752&mh=700&l=1" alt="Oyun Kurucu" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    </div>
+                    <h3 class="font-teko text-3xl uppercase text-white">Oyun Kurucu - Gabriel Sara</h3>
+                    <p class="text-xs text-yellow-500 tracking-widest uppercase mb-4">Maestro</p>
+                    <div class="flex justify-between text-xs text-gray-400 border-t border-white/10 pt-4">
+                        <span>PAS: 83</span><span>KONTROL: 81</span><span>DAYANIKLILIK: 81</span>
+                    </div>
+                </div>
+
+                <!-- 3. KALECİ KARTI -->
+                <div class="bg-black/80 border border-yellow-500/30 rounded-2xl p-6 card-glow transition-all duration-300 relative group overflow-hidden">
+                    <div class="absolute top-4 right-4 bg-yellow-500 text-black font-teko text-xl px-2 rounded font-bold z-10">90</div>
+                    <div class="h-64 rounded-xl mb-4 overflow-hidden relative">
+                        <img src="https://avatars.mds.yandex.net/i?id=64af30892d9c83a8f9dc1ca390e43c5c6371f242-4578672-images-thumbs&n=13" alt="Kaya Kaleci" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    </div>
+                    <h3 class="font-teko text-3xl uppercase text-white">Kaya Kaleci - Fernando Muslera</h3>
+                    <p class="text-xs text-yellow-500 tracking-widest uppercase mb-4">File Bekçisi</p>
+                    <div class="flex justify-between text-xs text-gray-400 border-t border-white/10 pt-4">
+                        <span>REF: 84</span><span>POZ: 83</span><span>GÜÇ: 82</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Basketbol İçeriği -->
+            <div id="content-basketbol" class="branch-content hidden grid grid-cols-1 md:grid-cols-2 gap-8">  
+                <!-- 1. Kart: Erkek Basketbol -->
+                <div class="bg-black/80 border border-yellow-500/30 rounded-2xl p-6 card-glow transition-all duration-300 relative overflow-hidden">
+                    <span class="absolute top-4 right-4 bg-red-600 text-white font-teko text-sm px-2 rounded z-10">ERKEK BASKETBOL</span>
+                    <div class="h-48 rounded-xl mb-4 overflow-hidden relative">
+                        <img src="https://image.fanatik.com.tr/i/fanatik/75/0x192/6a71ad1def40eccc625c662a.jpg" alt="Basketbol Takımı" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                    </div>
+                    <h3 class="font-teko text-3xl uppercase text-yellow-400 mb-2">GS Basketbol A Takımı</h3>
+                    <p class="text-gray-400 text-sm mb-4">Potanın Aslanları, Avrupa'da ve Süper Lig'de parkeyi sallamaya devam ediyor.</p>
+                    <div class="text-xs text-yellow-500 font-semibold tracking-wider uppercase">Son Maç: GS 88 - 82 Rakip</div>
+                </div>
+
+                <!-- 2. Kart: Kadın Basketbol -->
+                <div class="bg-black/80 border border-yellow-500/30 rounded-2xl p-6 card-glow transition-all duration-300 relative overflow-hidden">
+                    <span class="absolute top-4 right-4 bg-yellow-500 text-black font-teko text-sm px-2 rounded z-10">KADIN BASKETBOL</span>
+                    <div class="h-48 rounded-xl mb-4 overflow-hidden relative">
+                        <img src="https://hlkiurt3.rocketcdn.com/news/140cc5736013488188ddcb854685e44b.jpeg" alt="Potanın Sultanları" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                    </div>
+                    <h3 class="font-teko text-3xl uppercase text-yellow-400 mb-2">Potanın Sultanları</h3>
+                    <p class="text-gray-400 text-sm mb-4">Tarihinde unutulmaz Avrupa kupaları barındıran sarı-kırmızılı gururumuz.</p>
+                    <div class="text-xs text-yellow-500 font-semibold tracking-wider uppercase">Hedef: Avrupa Şampiyonluğu</div>
+                </div>
+            </div>
+                 
+           <div id="content-voleybol" class="branch-content hidden grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 1. Kart: Galatasaray Voleybol Takımı -->
+                <div class="bg-black/80 border border-yellow-500/30 rounded-2xl p-6 card-glow transition-all duration-300 relative overflow-hidden group">
+                    <span class="absolute top-4 right-4 bg-red-600 text-white font-teko text-sm px-2 rounded z-10">EFELER & SULTANLAR</span>
+                    <div class="h-48 rounded-xl mb-4 overflow-hidden relative">
+                        <img src="https://hlkiurt3.rocketcdn.com/staticpageitems/a05ff701799d4bb4a73a3cabee22877f.jpeg" alt="Voleybol Heyecanı" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                    </div>
+                    <h3 class="font-teko text-3xl uppercase text-yellow-400 mb-2">Galatasaray Voleybol Şubesi</h3>
+                    <p class="text-gray-400 text-sm mb-4">Filede kusursuz koordinasyon, yıkıcı smaçlar ve sarı-kırmızı renklerin gururu.</p>
+                    <div class="flex justify-between text-xs text-yellow-500 font-semibold tracking-wider uppercase border-t border-white/10 pt-3">
+                        <span>LİG: Efeler & Sultanlar Ligi</span><span>HEDEF: Kupa</span>
+                    </div>
+                </div>
+
+                <!-- 2. Kart: Altyapı ve Akademi -->
+                <div class="bg-black/80 border border-yellow-500/30 rounded-2xl p-6 card-glow transition-all duration-300 relative overflow-hidden group">
+                    <span class="absolute top-4 right-4 bg-yellow-500 text-black font-teko text-sm px-2 rounded z-10">ALTYAPI</span>
+                    <div class="h-48 rounded-xl mb-4 overflow-hidden relative">
+                        <img src="https://hlkiurt3.rocketcdn.com/staticpageitems/493f7cb21aab4baf9b49e992f9afa09b.jpeg" alt="Voleybol Altyapı" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                    </div>
+                    <h3 class="font-teko text-3xl uppercase text-yellow-400 mb-2">Geleceğin Smaçörleri</h3>
+                    <p class="text-gray-400 text-sm mb-4">Türk voleyboluna nesiller boyu elit sporcular kazandıran dev akademi ağı.</p>
+                    <div class="flex justify-between text-xs text-yellow-500 font-semibold tracking-wider uppercase border-t border-white/10 pt-3">
+                        <span>SİSTEM: Modern Eğitim</span><span>STATÜ: Aktif</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tarihce" class="max-w-7xl mx-auto px-6 py-20 border-t border-yellow-500/20">
+            <div class="text-center mb-16">
+                <h2 class="font-teko text-5xl md:text-6xl text-yellow-400 uppercase tracking-wider">Şanlı Tarihçe</h2>
+                <p class="text-gray-400 text-sm tracking-widest uppercase">1905'ten Bugüne Yenilmez Miras</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="bg-black/80 border border-yellow-500/30 p-6 rounded-2xl relative">
+                    <div class="font-teko text-5xl text-yellow-400 mb-2">1905</div>
+                    <h3 class="font-bold text-lg mb-2 text-white">Kuruluş</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">Ali Sami Yen ve arkadaşları tarafından Galatasaray Lisesi'nde Türk futbolunun miladı yazıldı.</p>
+                </div>
+                <div class="bg-black/80 border border-yellow-500/30 p-6 rounded-2xl relative">
+                    <div class="font-teko text-5xl text-yellow-400 mb-2">2000</div>
+                    <h3 class="font-bold text-lg mb-2 text-white">UEFA & Süper Kupa</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">Kopenhag'da yazılan muazzam destan ile Türkiye'nin ilk ve tek Avrupa kupaları zirvesi.</p>
+                </div>
+                <div class="bg-black/80 border border-yellow-500/30 p-6 rounded-2xl relative">
+                    <div class="font-teko text-5xl text-yellow-400 mb-2">2011</div>
+                    <h3 class="font-bold text-lg mb-2 text-white">Aslantepe Dönemi</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">RAMS Park açılışıyla modern dünyaya kükreyen yeni yuva.</p>
+                </div>
+                <div class="bg-black/80 border border-yellow-500/30 p-6 rounded-2xl relative">
+                    <div class="font-teko text-5xl text-yellow-400 mb-2">BUGÜN</div>
+                    <h3 class="font-bold text-lg mb-2 text-white">Dijital İnovasyon</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">Geleneksel gücü teknolojiyle birleştiren Aslanın İni ekosistemiyle geleceğe yürüyüş.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tesisler" class="max-w-7xl mx-auto px-6 py-20 border-t border-yellow-500/20">
+            <div class="text-center mb-16">
+                <h2 class="font-teko text-5xl md:text-6xl text-yellow-400 uppercase tracking-wider">Kutsal Tesisler</h2>
+                <p class="text-gray-400 text-sm tracking-widest uppercase">Aslanın Yuvaları ve Antrenman Üsleri</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-black/80 border border-yellow-500/30 rounded-2xl p-8 card-glow">
+                    <div class="h-56 rounded-xl overflow-hidden mb-6 border border-yellow-500/20 relative group bg-neutral-900 flex items-center justify-center">
+                        <img src="https://hlkiurt3.rocketcdn.com/staticpages/109a6a168da14e59a729e3892c5eb560.jpeg" alt="RAMS Park" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                        <span class="absolute bottom-3 left-3 font-teko text-3xl text-yellow-400 uppercase drop-shadow-md">RAMS PARK</span>
+                    </div>
+                    <h3 class="font-teko text-3xl uppercase text-white mb-2">Ali Sami Yen Spor Kompleksi</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">Avrupa'nın en cehennem atmosferlerinden biri. Rakiplerin korkulu rüyası, 52.000 aslanın buluşma noktası.</p>
+                    <span class="text-xs text-yellow-500 font-bold uppercase tracking-wider">Kapasite: 52.223 Kişi</span>
+                </div>
+                <div class="bg-black/80 border border-yellow-500/30 rounded-2xl p-8 card-glow">
+                    <div class="h-56 rounded-xl overflow-hidden mb-6 border border-yellow-500/20 relative group bg-neutral-900 flex items-center justify-center">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Florya_Metin_Oktay.jpg/960px-Florya_Metin_Oktay.jpg" alt="Florya Metin Oktay Tesisleri" alt="Florya Metin Oktay Tesisleri" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                        <span class="absolute bottom-3 left-3 font-teko text-3xl text-yellow-400 uppercase drop-shadow-md">FLORYA</span>
+                    </div>
+                    <h3 class="font-teko text-3xl uppercase text-white mb-2">Florya Metin Oktay Tesisleri</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">Taçsız Kral Metin Oktay'ın ruhunun yaşadığı, efsanevi şampiyonlukların temellerinin atıldığı kutsal antrenman merkezi.</p>
+                    <span class="text-xs text-yellow-500 font-bold uppercase tracking-wider">Statü: Futbol A Takım Üssü</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="gsstore" class="max-w-7xl mx-auto px-6 py-20 border-t border-yellow-500/20">
+            <div class="text-center mb-16">
+                <h2 class="font-teko text-5xl md:text-6xl text-yellow-400 uppercase tracking-wider">GSStore Koleksiyonu</h2>
+                <p class="text-gray-400 text-sm tracking-widest uppercase">Sarı-Kırmızı Rengi Gururla Taşı</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Parçalı Forma -->
+                <div class="bg-black/80 border border-yellow-500/30 rounded-2xl p-6 card-glow text-center flex flex-col justify-between">
+                    <div>
+                        <div class="h-64 rounded-xl overflow-hidden mb-4 border border-yellow-500/20 relative group bg-neutral-900 flex items-center justify-center">
+                            <img src="https://hlkiurt3.rocketcdn.com/news/fbd94ddcef0d40c18a11461ae1b5ff3a.jpeg" alt="Parçalı Forma" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+                            <div class="absolute inset-0 bg-gradient-to-t from-red-950/80 via-transparent to-transparent"></div>
+                            <span class="absolute bottom-3 left-3 font-teko text-2xl text-yellow-400 uppercase drop-shadow-md">PARÇALI FORMA</span>
+                        </div>
+                        <h3 class="font-teko text-2xl uppercase text-white mb-1">2025/26 Sezon Parçalı</h3>
+                        <p class="text-xs text-yellow-500 mb-4">Efsanevi Klasik Tasarım</p>
+                    </div>
+                    <button onclick="playActionSound(); alert('Parçalı Forma sepetine eklendi!')" class="w-full bg-yellow-500 hover:bg-yellow-400 text-black font-bold py-2.5 rounded-xl text-sm font-teko tracking-wider uppercase cursor-pointer transition-colors">Hemen Al</button>
+                </div>
+                <div class="bg-black/80 border border-yellow-500/30 rounded-2xl p-6 card-glow text-center flex flex-col justify-between">
+                    <div>
+                        <div class="h-64 rounded-xl overflow-hidden mb-4 border border-yellow-500/20 relative group bg-neutral-900 flex items-center justify-center">
+                            <img src="https://akn-gsstore.a-cdn.akinoncloud.com/products/2026/06/12/214807/94298826-b5c9-46da-8ba8-b59d440154de_size576x768_cropCenter.jpg" alt="Deplasman Zırhı" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent"></div>
+                            <span class="absolute bottom-3 left-3 font-teko text-2xl text-yellow-400 uppercase drop-shadow-md">DEPLASMAN ZIRHI</span>
+                        </div>
+                        <h3 class="font-teko text-2xl uppercase text-white mb-1">Deplasman Zırhı</h3>
+                        <p class="text-xs text-yellow-500 mb-4">Özel Seri Siyah Aslan Dokusu</p>
+                    </div>
+                    <button onclick="playActionSound(); alert('Deplasman Zırhı sepetine eklendi!')" class="w-full bg-yellow-500 hover:bg-yellow-400 text-black font-bold py-2.5 rounded-xl text-sm font-teko tracking-wider uppercase cursor-pointer transition-colors">Hemen Al</button>
+                </div>
+                <div class="bg-black/80 border border-yellow-500/30 rounded-2xl p-6 card-glow text-center flex flex-col justify-between">
+                    <div>
+                        <div class="h-64 rounded-xl overflow-hidden mb-4 border border-yellow-500/20 relative group bg-neutral-900 flex items-center justify-center">
+                            <img src="https://akn-gsstore.a-cdn.akinoncloud.com/products/2026/04/13/213232/0d854a6c-33d5-4a69-aff3-670b9042e7d2_size576x768_cropCenter.jpg" alt="Taraftar Atkısı" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+                            <div class="absolute inset-0 bg-gradient-to-t from-yellow-950/80 via-transparent to-transparent"></div>
+                            <span class="absolute bottom-3 left-3 font-teko text-2xl text-yellow-400 uppercase drop-shadow-md">KUTSAL ATKI</span>
+                        </div>
+                        <h3 class="font-teko text-2xl uppercase text-white mb-1">Kutsal Atkı</h3>
+                        <p class="text-xs text-yellow-500 mb-4">Tribünlerin Vazgeçilmezi</p>
+                    </div>
+                    <button onclick="playActionSound(); alert('Kutsal Atkı sepetine eklendi!')" class="w-full bg-yellow-500 hover:bg-yellow-400 text-black font-bold py-2.5 rounded-xl text-sm font-teko tracking-wider uppercase cursor-pointer transition-colors">Hemen Al</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="canli" class="max-w-7xl mx-auto px-6 py-20 border-t border-yellow-500/20">
+            <div class="bg-black/80 border border-yellow-500/30 p-8 md:p-12 rounded-3xl neon-glow text-center">
+                <span class="inline-block bg-red-600 text-white text-xs px-3 py-1 rounded-full font-semibold uppercase tracking-widest mb-4">GS TV Canlı Akış</span>
+                <h2 class="font-teko text-4xl md:text-6xl text-yellow-400 uppercase tracking-wider mb-4">Maç Merkezi & Canlı Radyo</h2>
+                <p class="text-gray-300 text-sm max-w-2xl mx-auto mb-8">Maç anında anlık istatistikler, sesli radyo anlatımı ve taraftar sohbet duvarı bu ekranda aktifleşir.</p>
+                <button onclick="playActionSound(); alert('Canlı yayın simülasyonu başlatılıyor... Sesler açılıyor!')" class="bg-yellow-500 hover:bg-yellow-400 text-black font-bold px-8 py-4 rounded-xl font-teko text-2xl uppercase tracking-widest cursor-pointer">Yayını Başlat</button>
+            </div>
+        </section>
+
+        <footer class="border-t border-yellow-500/20 py-10 text-center text-xs text-gray-500 tracking-widest uppercase bg-black/50">
+            <p>&copy; 2026 Galatasaray SK - Aslanın İni Dijital Deney Merkezi. Tüm Hakları Saklıdır.</p>
+        </footer>
+    </div>
+
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playClickTone() {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 0.1);
+            osc.stop(audioCtx.currentTime + 0.1);
+        }
+
+        function playActionSound() {
+            const sound = document.getElementById('click-sound');
+            if(sound) {
+                sound.currentTime = 0;
+                sound.play().catch(e => console.log("Ses çalma hatası:", e));
+            }
+            playClickTone();
+        }
+
+        function wakeUpLion() {
+            const intro = document.getElementById('intro-screen');
+            const main = document.getElementById('main-site');
+            const stadiumSound = document.getElementById('stadium-sound');
+
+            if(stadiumSound) {
+                stadiumSound.volume = 0.5;
+                stadiumSound.play().catch(e => console.log("Stadyum sesi çalınamadı:", e));
+            }
+
+            intro.classList.add('awakened');
+            setTimeout(() => {
+                intro.style.display = 'none';
+                main.classList.remove('opacity-0');
+            }, 700);
+        }
+
+        function toggleMobileMenu() {
+            playActionSound();
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function switchBranch(branchName) {
+            playActionSound();
+            
+            // Butonların aktiflik durumunu değiştir
+            const buttons = ['futbol', 'basketbol', 'voleybol'];
+            buttons.forEach(b => {
+                const btn = document.getElementById('btn-' + b);
+                if(b === branchName) {
+                    btn.className = "branch-btn px-6 py-3 rounded-xl font-teko text-xl uppercase tracking-wider bg-yellow-500 text-black font-bold transition-all shadow-lg cursor-pointer";
+                } else {
+                    btn.className = "branch-btn px-6 py-3 rounded-xl font-teko text-xl uppercase tracking-wider bg-black/60 border border-yellow-500/30 text-gray-300 hover:text-yellow-400 transition-all cursor-pointer";
+                }
+            });
+
+            // İçerikleri göster/gizle
+            buttons.forEach(b => {
+                const content = document.getElementById('content-' + b);
+                if(b === branchName) {
+                    content.classList.remove('hidden');
+                } else {
+                    content.classList.add('hidden');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
